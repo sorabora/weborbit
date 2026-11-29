@@ -86,7 +86,7 @@ function launch() {
 }
 
 function partTooltip(part) {
-  const lines = [part.name];
+  const lines = [part.label ?? part.name];
   const modules = part.modules || {};
   for (const moduleName in modules) {
     lines.push(moduleName);

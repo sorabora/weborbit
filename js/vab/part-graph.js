@@ -125,6 +125,28 @@ const engineDefaults = {
   pressure: 100,
 };
 
+// Maps the labels of the "Engine Module 2.0" fields to the engine config keys.
+const engineModuleFields = {
+  Size: "size",
+  Propellant: "propellant",
+  "Power Cycle": "cycle",
+  "Chamber Pressure (bars)": "pressure",
+  "Throat Size": "throat",
+  "Nozzle Type": "type",
+  "Nozzle Length": "pct",
+};
+
+// Defaults for one engine: the global engineDefaults, overridden by any
+// values set on the part's "Engine Module 2.0" module.
+function engineDefaultsFor(part) {
+  const mod = (part._base || part).modules?.["Engine Module 2.0"] || {};
+  const out = { ...engineDefaults };
+  for (const [label, key] of Object.entries(engineModuleFields)) {
+    if (mod[label] !== undefined) out[key] = mod[label];
+  }
+  return out;
+}
+
 const propellants = {
   Kerolox: { density: 1, cost: 1, resource: "Kerolox", isp: 315, pressure: 1 },
   Methalox: { density: 0.85, cost: 1.1, resource: "Methalox", isp: 350, pressure: 1.1 },
@@ -161,7 +183,7 @@ function pressureRange(o) {
 }
 
 function shapeEngine(part, opts = {}) {
-  const o = { ...engineDefaults, ...part.config, ...opts };
+  const o = { ...engineDefaultsFor(part), ...part.config, ...opts };
   if (fixedNozzles.includes(o.type)) {
     o.pct = 100;
   }
@@ -318,20 +340,26 @@ function shapeBooster(part, opts = {}) {
 }
 
 function fitUnlocks(part) {
+  // Engines from the palette or a save still need their config applied so the
+  // nozzle, defaults and stats are built. Skip parts that were already shaped.
+  if (hasNozzle(part) && !part._base) {
+    part = shapeEngine(part);
+  }
   if (!careerMode) {
     return part;
   }
   const has = (key, all, value) => unlocked(key, all).includes(value);
   if (hasNozzle(part)) {
-    const o = { ...engineDefaults, ...part.config };
+    const defaults = engineDefaultsFor(part);
+    const o = { ...defaults, ...part.config };
     const fit = {
       size: Math.min(o.size, unlocked("engineSize", 400)),
       pct: Math.min(o.pct, unlocked("nozzleLength", 200)),
-      type: has("nozzles", nozzleTypes(), o.type) ? o.type : engineDefaults.type,
-      cycle: has("cycles", Object.keys(cycles), o.cycle) ? o.cycle : engineDefaults.cycle,
+      type: has("nozzles", nozzleTypes(), o.type) ? o.type : defaults.type,
+      cycle: has("cycles", Object.keys(cycles), o.cycle) ? o.cycle : defaults.cycle,
       propellant: has("propellants", Object.keys(propellants), o.propellant)
         ? o.propellant
-        : engineDefaults.propellant,
+        : defaults.propellant,
     };
     return Object.keys(fit).every((k) => fit[k] === o[k]) ? part : shapeEngine(part, fit);
   }

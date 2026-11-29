@@ -135,7 +135,7 @@ function tune(inst, patch) {
 }
 
 function engineSlider(ui, inst, key, label, min, max, unit = "%") {
-  const cur = inst.part.config?.[key] ?? engineDefaults[key];
+  const cur = inst.part.config?.[key] ?? engineDefaultsFor(inst.part)[key];
   const next = Math.round(
     ui.slider(
       0,
@@ -158,7 +158,7 @@ function engineSlider(ui, inst, key, label, min, max, unit = "%") {
 }
 
 function engineDropdown(ui, inst, key, label, names, show = (n) => n) {
-  const cur = inst.part.config?.[key] ?? engineDefaults[key];
+  const cur = inst.part.config?.[key] ?? engineDefaultsFor(inst.part)[key];
   ui.label(label, { size: 14, color: "#5aa9ff", height: 24 });
   const pick = ui.dropdown(
     0,
@@ -175,7 +175,7 @@ function engineDropdown(ui, inst, key, label, names, show = (n) => n) {
 }
 
 function engineSettings(ui, inst) {
-  const config = { ...engineDefaults, ...inst.part.config };
+  const config = { ...engineDefaultsFor(inst.part), ...inst.part.config };
   const [lo, hi] = pressureRange(config);
   engineSlider(ui, inst, "size", "Engine size", 25, unlocked("engineSize", 400));
   engineDropdown(

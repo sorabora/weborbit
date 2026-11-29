@@ -209,4 +209,55 @@ function hiddenPart(name) {
   return null;
 }
 
+// A part whose "Engine Module 2.0" has a "Clone" field becomes a copy of the named
+// part: its geometry and modules come from that part, and its own modules are
+// applied on top. Runs once at load, so the palette, saves and the VAB all see the
+// full part and it stays the same engine as the one it clones.
+function expandClones() {
+  const resolved = new Set();
+  const resolving = new Set();
+
+  const resolve = (part) => {
+    if (resolved.has(part)) {
+      return;
+    }
+    const cloneName = part.modules?.["Engine Module 2.0"]?.Clone;
+    if (!cloneName) {
+      resolved.add(part);
+      return;
+    }
+    const source = hiddenPart(cloneName);
+    if (!source || source === part) {
+      console.warn(`"${part.name}" clones "${cloneName}", which isn't loaded`);
+      resolved.add(part);
+      return;
+    }
+    if (resolving.has(part)) {
+      console.warn(`clone loop at "${part.name}"`);
+      return;
+    }
+    resolving.add(part);
+    resolve(source);
+    resolving.delete(part);
+
+    const modules = { ...source.modules };
+    for (const [key, own] of Object.entries(part.modules || {})) {
+      modules[key] = { ...(source.modules?.[key] || {}), ...own };
+    }
+    // The clone takes the source's name, so it saves as the source part. Its own
+    // name is kept as a label so the VAB tooltip can still show it.
+    const label = part.label ?? part.name;
+    const { modules: _ignored, ...fields } = source;
+    Object.assign(part, fields, { modules, label });
+    resolved.add(part);
+  };
+
+  for (const pack of loaded) {
+    for (const part of pack.parts) {
+      resolve(part);
+    }
+  }
+}
+
 expandBlueprints();
+expandClones();

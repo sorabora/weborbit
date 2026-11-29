@@ -93,121 +93,198 @@ const exampleCrafts = {
     ],
   },
   "Unknown_527's Rocket": {
-    format: "xopernicus-craft",
-    version: 1,
-    parts: [
-      {
-        name: "Engine",
-        engine: { type: "_GammaNozzle", propellant: "Hydrolox" },
-        x: 4.074500373572281e-12,
-        y: -5130.000000000005,
-        attachedTo: 1,
-        parentNode: "bottom",
-      },
-      {
-        name: "Hydrolox Tank",
-        size: [640, 1280],
-        x: 4.074500373572281e-12,
-        y: -6050.000000000002,
-        attachedTo: 2,
-        parentNode: "bottom",
-      },
-      {
-        name: "MD Decoupler",
-        x: 4.074500373572281e-12,
-        y: -6849.999999999999,
-        attachedTo: 3,
-        parentNode: "bottom",
-      },
-      {
-        name: "Capsule",
-        x: 4.074500373572281e-12,
-        y: -7330,
-        attachedTo: 4,
-        parentNode: "bottom",
-      },
-      {
-        name: "Parachute",
-        x: 4.074500373572281e-12,
-        y: -7700.000000000002,
-        attachedTo: null,
-        parentNode: null,
-      },
-      {
-        name: "Drogue Chute",
-        x: -177.5153922820732,
-        y: -7501.611199389292,
-        attachedTo: null,
-        parentNode: null,
-      },
-      {
-        name: "MD Decoupler",
-        x: 4.074500373572281e-12,
-        y: -4689.999999999997,
-        attachedTo: 0,
-        parentNode: "bottom",
-      },
-      {
-        name: "Engine",
-        x: 4.074500373572281e-12,
-        y: 950.0000000000002,
-        attachedTo: 9,
-        parentNode: "bottom",
-      },
-      {
-        name: "Fuel Tank",
-        size: [640, 2560],
-        x: 4.074500373572281e-12,
-        y: -3169.999999999998,
-        attachedTo: 14,
-        parentNode: "bottom",
-      },
-      {
-        name: "Fuel Tank",
-        size: [640, 2560],
-        x: 4.074500373572281e-12,
-        y: -610.0000000000025,
-        attachedTo: 8,
-        parentNode: "bottom",
-      },
-      {
-        name: "MD Decoupler",
-        x: 4.074500373572281e-12,
-        y: 1390.0000000000005,
-        attachedTo: 7,
-        parentNode: "bottom",
-      },
-      {
-        name: "Booster",
-        booster: { type: "_LongtailBooster" },
-        x: 4.074500373572281e-12,
-        y: 4650.000000000001,
-        attachedTo: 10,
-        parentNode: "bottom",
-      },
-      {
-        name: "Booster",
-        booster: { type: "_LongtailBooster" },
-        x: 640.0000000000043,
-        y: 4650.000000000001,
-        attachedTo: 11,
-        parentNode: "right",
-      },
-      {
-        name: "Booster",
-        booster: { type: "_LongtailBooster" },
-        x: -640.0000000000043,
-        y: 4650.000000000001,
-        attachedTo: 11,
-        parentNode: "left",
-      },
-      {
-        name: "Turbo Reactionwheel",
-        x: 4.074500373572281e-12,
-        y: -4489.999999999997,
-        attachedTo: 6,
-        parentNode: "bottom",
-      },
-    ],
-  },
+  "format": "xopernicus-craft",
+  "version": 1,
+  "parts": [
+    {
+      "name": "Engine",
+      "x": 1.0837504907176708e-11,
+      "y": -5449.999999999986,
+      "rot": 0,
+      "attachedTo": 1,
+      "parentNode": "bottom",
+      "stage": 0,
+      "engine": {
+        "type": "_GammaNozzle",
+        "pct": 100,
+        "size": 100,
+        "throat": 100,
+        "propellant": "Hydrolox",
+        "cycle": "Gas Generator",
+        "pressure": 100
+      }
+    },
+    {
+      "name": "Hydrolox Tank",
+      "x": 1.0837504907176708e-11,
+      "y": -6689.999999999991,
+      "rot": 0,
+      "attachedTo": 2,
+      "parentNode": "bottom",
+      "stage": 0,
+      "size": [
+        640,
+        1280
+      ],
+      "fuel": "Hydrolox"
+    },
+    {
+      "name": "MD Decoupler",
+      "x": 1.0837504907176708e-11,
+      "y": -7489.999999999991,
+      "rot": 0,
+      "attachedTo": 3,
+      "parentNode": "bottom",
+      "stage": 0
+    },
+    {
+      "name": "Capsule",
+      "x": 1.0837504907176708e-11,
+      "y": -7969.999999999996,
+      "rot": 0,
+      "attachedTo": 4,
+      "parentNode": "bottom",
+      "stage": 0
+    },
+    {
+      "name": "Parachute",
+      "x": 1.0837504907176708e-11,
+      "y": -8339.999999999989,
+      "rot": 0,
+      "attachedTo": null,
+      "parentNode": null,
+      "stage": 0
+    },
+    {
+      "name": "Drogue Chute",
+      "x": -177.51539228206383,
+      "y": -8141.611199389278,
+      "rot": 0,
+      "attachedTo": null,
+      "parentNode": null,
+      "stage": 0
+    },
+    {
+      "name": "MD Decoupler",
+      "x": 1.0837504907176708e-11,
+      "y": -4689.999999999991,
+      "rot": 0,
+      "attachedTo": 0,
+      "parentNode": "bottom",
+      "stage": 0
+    },
+    {
+      "name": "Engine",
+      "x": 1.0837504907176708e-11,
+      "y": 1270.0000000000052,
+      "rot": 0,
+      "attachedTo": 9,
+      "parentNode": "bottom",
+      "stage": 0,
+      "engine": {
+        "type": "_BasisINozzle",
+        "pct": 100,
+        "size": 100,
+        "throat": 100,
+        "propellant": "Kerolox",
+        "cycle": "Gas Generator",
+        "pressure": 100
+      }
+    },
+    {
+      "name": "Fuel Tank",
+      "x": 1.0837504907176708e-11,
+      "y": -3169.9999999999877,
+      "rot": 0,
+      "attachedTo": 14,
+      "parentNode": "bottom",
+      "stage": 0,
+      "size": [
+        640,
+        2560
+      ],
+      "fuel": "Kerolox"
+    },
+    {
+      "name": "Fuel Tank",
+      "x": 1.0837504907176708e-11,
+      "y": -610.0000000000036,
+      "rot": 0,
+      "attachedTo": 8,
+      "parentNode": "bottom",
+      "stage": 0,
+      "size": [
+        640,
+        2560
+      ],
+      "fuel": "Kerolox"
+    },
+    {
+      "name": "MD Decoupler",
+      "x": 1.0837504907176708e-11,
+      "y": 2029.9999999999916,
+      "rot": 0,
+      "attachedTo": 7,
+      "parentNode": "bottom",
+      "stage": 0
+    },
+    {
+      "name": "Booster",
+      "x": 1.0837504907176708e-11,
+      "y": 5289.999999999987,
+      "rot": 0,
+      "attachedTo": 10,
+      "parentNode": "bottom",
+      "stage": 0,
+      "booster": {
+        "type": "_LongtailBooster",
+        "pressure": 60,
+        "nozzle": 100,
+        "width": 640,
+        "height": 5760
+      }
+    },
+    {
+      "name": "Booster",
+      "x": 640.0000000000045,
+      "y": 5289.999999999987,
+      "rot": 0,
+      "attachedTo": 11,
+      "parentNode": "right",
+      "stage": 0,
+      "booster": {
+        "type": "_LongtailBooster",
+        "pressure": 60,
+        "nozzle": 100,
+        "width": 640,
+        "height": 5760
+      }
+    },
+    {
+      "name": "Booster",
+      "x": -640.0000000000045,
+      "y": 5289.999999999987,
+      "rot": 0,
+      "attachedTo": 11,
+      "parentNode": "left",
+      "stage": 0,
+      "booster": {
+        "type": "_LongtailBooster",
+        "pressure": 60,
+        "nozzle": 100,
+        "width": 640,
+        "height": 5760
+      }
+    },
+    {
+      "name": "Turbo Reactionwheel",
+      "x": 1.0837504907176708e-11,
+      "y": -4489.999999999993,
+      "rot": 0,
+      "attachedTo": 6,
+      "parentNode": "bottom",
+      "stage": 0
+    }
+  ]
+}
 };

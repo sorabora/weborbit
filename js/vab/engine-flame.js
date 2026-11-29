@@ -34,7 +34,7 @@ function flameLayer(cx, top, len, wTop, wMid, t, speed, wobble, col, alpha) {
 
 function drawFlame(cx, top, exit, inst) {
   const srb = isBooster(inst.part);
-  const cfg = srb ? { ...boosterDefaults, ...inst.part.config } : { ...engineDefaults, ...inst.part.config };
+  const cfg = srb ? { ...boosterDefaults, ...inst.part.config } : { ...engineDefaultsFor(inst.part), ...inst.part.config };
   const stats = srb
     ? { thrustVac: (inst.part.booster ?? shapeBooster(inst.part).booster).thrust }
     : inst.part.stats ?? shapeEngine(inst.part).stats;
