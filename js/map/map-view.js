@@ -1,3 +1,54 @@
+// This hides moons that have orbits only pixels wide compareed to their parent.
+function moonHidden(body) {
+  const parent = body.parentBody && getBody(body.parentBody);
+  return !!parent && !!parent.parentBody && body.orbitRadius * mapScale < 24;
+}
+
+// Planets get their names first, then bigger moons; overlapping names are skipped.
+function drawBodyLabels(labels) {
+  const isMoon = (body) => !!getBody(body.parentBody)?.parentBody;
+  labels.sort(
+    (a, b) => isMoon(a.body) - isMoon(b.body) || b.body.size - a.body.size,
+  );
+  const placed = [];
+  noStroke();
+  fill("#ccc");
+  for (const { body, x, y } of labels) {
+    const half = textWidth(body.id) / 2 + 2;
+    const overlaps = placed.some(
+      (p) => Math.abs(p.x - x) < p.half + half && Math.abs(p.y - y) < 14,
+    );
+    if (!overlaps) {
+      text(body.id, x, y);
+      placed.push({ x, y, half });
+    }
+  }
+}
+
+function drawSOI(body, x, y) {
+  // Gets the size in ipxels
+  const soi = soiRadius(body) * mapScale;
+
+  // Skip the sun as it dosen't have an SOI or skip things that are too small in pixels
+  if (!Number.isFinite(soi) || soi < 2) {
+    return;
+  }
+
+  const grad = drawingContext.createRadialGradient(x, y, 0, x, y, soi);
+
+  grad.addColorStop(0, "rgba(150, 150, 150, 0)");
+  grad.addColorStop(0.7, "rgba(150, 150, 150, 0.08)");
+  grad.addColorStop(1, "rgba(150, 150, 150, 0.6)");
+
+  // Long stack.. to draw the circle
+  drawingContext.save();
+  drawingContext.fillStyle = grad;
+  drawingContext.beginPath();
+  drawingContext.arc(x, y, soi, 0, TWO_PI);
+  drawingContext.fill();
+  drawingContext.restore();
+}
+
 function drawMap() {
   background("#05060a");
   const ship = flyingRocket();
@@ -32,9 +83,20 @@ function drawMap() {
     drawRocketOrbit(rocket, mapX, mapY);
   }
 
+  for (const body of planets) {
+    if (!moonHidden(body)) {
+      drawSOI(body, mapX(body.pos), mapY(body.pos));
+    }
+  }
+  // This part dawrs the spheres of influences.
+
   textAlign(CENTER, TOP);
   textSize(12);
+  const labels = [];
   for (const body of planets) {
+    if (moonHidden(body)) {
+      continue;
+    }
     const x = mapX(body.pos);
     const y = mapY(body.pos);
     const r = Math.max(body.size * mapScale, 4);
@@ -81,10 +143,9 @@ function drawMap() {
       fill(body.fallbackColor || "#888");
       circle(x, y, r * 2);
     }
-    noStroke();
-    fill("#ccc");
-    text(body.id, x, y + r + 4);
+    labels.push({ body, x, y: y + r + 4 });
   }
+  drawBodyLabels(labels);
 
   drawTransfer(ship, mapX, mapY);
   drawDockPlan(ship, mapX, mapY);

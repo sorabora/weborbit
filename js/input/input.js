@@ -902,6 +902,9 @@ function mouseReleased() {
         rendezvousTarget = hitRocket.id;
       } else {
         const hit = planets.find((body) => {
+          if (moonHidden(body)) {
+            return false;
+          }
           const x = width / 2 + (body.pos.x - cx) * mapScale;
           const y = height / 2 + (body.pos.y - cy) * mapScale;
           return (
