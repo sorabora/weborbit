@@ -98,54 +98,136 @@ function drawKeyBindsMenu() {
   );
 }
 
+// panel labels don't wrap, so keep each line short
+const creditSections = [
+  [
+    "Textures",
+    [
+      "Planet textures are modified versions of graphics by",
+      "Solar System Scope (solarsystemscope.com), CC BY 4.0",
+      "VAB, launchtower and launchpad textures by @crowm on SFS forums",
+      "Decoupler texture by @ilikespace on SFS forums",
+    ],
+  ],
+  [
+    "Moon and dwarf planet images", // dwarf planet because pluto's bitchass isn't a planet
+    [
+      "Via Wikimedia Commons; cropped, resized and converted to AVIF",
+      "Europa, Ganymede: NASA/JPL-Caltech/SwRI/MSSS/Kevin M. Gill (CC BY 2.0)",
+      "Titan: NASA/JPL-Caltech/SSI/Kevin M. Gill (CC BY 2.0)",
+      "Ariel, Oberon: Kevin M. Gill (CC BY 2.0)",
+      "Callisto, Miranda: zelario12 (CC BY-SA 2.0)",
+      "(edited Callisto and Miranda images shared under CC BY-SA 2.0)",
+      "Io, Dione: NASA (public domain)",
+      "Mimas, Rhea: NASA/JPL/Space Science Institute (public domain)",
+      "Enceladus, Umbriel, Titania: NASA/JPL (public domain)",
+      "Tethys: NASA/JPL-Caltech/SSI/Gordan Ugarkovic (public domain)",
+      "Iapetus: Anonymsiy (public domain)",
+      "Triton: NASA/JPL/USGS (public domain)",
+    ],
+  ],
+  [
+    "Moon image and dwarf planet sources (commons.wikimedia.org/wiki/)", //  // dwarf planet because pluto's bitchass isn't a planet
+    [
+      "File:Europa_-_Perijove_45_(cropped).png",
+      "File:Ganymede_-_Perijove_34_Composite.png",
+      "File:Titan_in_true_color_by_Kevin_M._Gill.jpg",
+      "File:Ariel_in_monochrome.jpg",
+      "File:Oberon_in_true_color_by_Kevin_M._Gill.jpg",
+      "File:Callisto_VGR2_C2060635_OGB.png",
+      "File:Miranda_mosaic_in_color_-_Voyager_2.png",
+    ],
+  ],
+  [
+    "Fonts",
+    [
+      "DM Mono by Colophon Foundry, SIL Open Font License 1.1",
+      "Px437 IBM VGA 8x16 by VileR (int10h.org), CC BY-SA 4.0",
+    ],
+  ],
+  [
+    "Libraries",
+    [
+      "p5.js by the Processing Foundation and contributors, LGPL 2.1",
+      "p5.sound.js by the Processing Foundation and contributors, LGPL 2.1",
+      "Tone.js by Yotam Mann, MIT",
+      "supabase-js by Supabase, MIT",
+      "flag-icons by Panayiotis Lipiridis, MIT",
+    ],
+  ],
+  [
+    "Licenses",
+    [
+      "creativecommons.org/licenses/by/2.0/",
+      "creativecommons.org/licenses/by/4.0/",
+      "creativecommons.org/licenses/by-sa/2.0/",
+      "creativecommons.org/licenses/by-sa/4.0/",
+      "openfontlicense.org",
+      "gnu.org/licenses/old-licenses/lgpl-2.1.html",
+      "opensource.org/license/mit",
+    ],
+  ],
+];
+
 function drawCreditsMenu() {
-  GUIAPI.panel(
+  const closeHeight = 50;
+  const { footer } = GUIAPI.panel(
     width / 1.5,
     height / 1.5,
-    { dim: true, borderColor: "#555", id: "credits" },
+    {
+      dim: true,
+      borderColor: "#555",
+      id: "credits",
+      footer: closeHeight + 8,
+    },
     undefined,
     (ui) => {
       ui.label("Credits", { size: 28, align: CENTER, height: 40 });
       ui.label("@sorabora - Developer", {
-        size: 28,
+        size: 20,
         align: CENTER,
-        height: 80,
+        height: 50,
       });
-      ui.label(
-        "Planet textures are modified versions of graphics by Solar System Scope (solarsystemscope.com), used under CC BY 4.0.",
-        { size: 15, align: CENTER, height: 20 },
-      );
-      ui.label(
-        "DM Mono font by Colophon Foundry, used under the SIL Open Font License 1.1.",
-        { size: 15, align: CENTER, height: 40 },
-      );
-      ui.label(
-        "VAB, launchtower and launchpad textures by @crowm on SFS forums",
-        { size: 15, align: CENTER, height: 20 },
-      );
 
-      ui.label(
-        "Decoupler texture by @ilikespace on SFS forums",
-        { size: 15, align: CENTER, height: 20 },
-      );
+      ui.label("@Crowm - Artist", {
+        size: 20,
+        align: CENTER,
+        height: 50,
+      });
 
-      textSize(15);
-      ui.button(0, 0, 85, 20, {}, "@crowm");
+      ui.label("@ilikespace - Artist", {
+        size: 20,
+        align: CENTER,
+        height: 50,
+      });
 
-      ui.button(
-        0,
-        0,
-        350,
-        80,
-        {
-          id: "credits-close",
-          baseColor: "#1f398f",
-          hoverColor: "#2a32c0",
-          activeColor: "#1a1770",
-        },
-        "Close",
-      );
+      for (const [heading, lines] of creditSections) {
+        ui.label(heading, {
+          size: 18,
+          align: CENTER,
+          height: 34,
+          color: "#5aa9ff",
+        });
+        for (const line of lines) {
+          ui.label(line, { size: 13, align: CENTER, height: 16 });
+        }
+      }
     },
+  );
+
+  // outside the scrolling area so it is always reachable
+  GUIAPI.button(
+    footer.x + (footer.sx - 350) / 2,
+    footer.y + 8,
+    350,
+    closeHeight,
+    {
+      id: "credits-close",
+      baseColor: "#1f398f",
+      hoverColor: "#2a32c0",
+      activeColor: "#1a1770",
+    },
+    "Close",
   );
 }
 
