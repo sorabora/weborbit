@@ -5,8 +5,8 @@ const modCommands = {};
 // after piecing together my one year of p5.js and two years of javascript
 // i've made this creation...
 
-const gameVersion = "2.0.2";
-const modVersionSystemSince = "2.0.2";
+const gameVersion = "2.1.0";
+const modVersionSystemSince = "2.1.0";
 
 // hit counter because why not
 try {
