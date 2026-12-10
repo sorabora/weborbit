@@ -149,7 +149,7 @@ function engineDefaultsFor(part) {
 
 const propellants = {
   Kerolox: { density: 1, cost: 1, resource: "Kerolox", isp: 315, pressure: 1 },
-  Methalox: { density: 0.85, cost: 1.1, resource: "Methalox", isp: 350, pressure: 1.1 },
+  Methalox: { density: 0.85, cost: 1.1, resource: "Methalox", isp: 330, pressure: 1.1 },
   Hydrolox: { density: 0.55, cost: 1.5, resource: "Hydrolox", isp: 402, pressure: 0.9 },
   Solid: { density: 1.6, cost: 0.4, resource: "Solid Fuel", isp: 250, pressure: 0.5, srb: true },
   Monopropellant: { density: 1.1, cost: 0.5, resource: "Monopropellant", isp: 220, pressure: 0.3 },
@@ -233,7 +233,12 @@ function shapeEngine(part, opts = {}) {
     const nozzle = nozzleStats[o.type] ?? nozzleStats._BasisINozzle;
     const ratio = (nozzle.ratio * Math.pow(exitNow / throat, 2)) / Math.pow(exit / throat, 2) / (t * t);
     const pc = o.pressure / 100;
-    const coefficient = (r) => 1.45 + 0.12 * Math.log(r);
+    // Past a ratio of 16 the gain levels off, never exceeding 6% over the value at 16.
+    const coefficient = (r) => {
+      const raw = 1.45 + 0.12 * Math.log(r);
+      const ref = 1.45 + 0.12 * Math.log(16);
+      return raw <= ref ? raw : ref * (1 + 0.06 * (1 - Math.exp(-(raw / ref - 1) / 0.06)));
+    };
     const exitArea = nozzle.area * s * s * Math.pow(exitNow / exit, 2);
     const throatArea = (nozzle.area / nozzle.ratio) * s * s * t * t;
     const ispVac =
