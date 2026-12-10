@@ -199,13 +199,18 @@ function draw() {
       25,
       50 + lineHeight,
     );
+
+    textAlign(CENTER, CENTER);
     text(
       close
         ? `Rel. Distance: ${format("distance", rel.distance)}`
         : `Altitude: ${calculateAltitude()}`,
-      25,
-      50 + lineHeight * 2,
+      width / 2,
+      height - 50,
     );
+
+    textAlign(LEFT, BASELINE);
+
     text(
       `Atmospheric Pressure: ${calculatePressure()}`,
       25,
