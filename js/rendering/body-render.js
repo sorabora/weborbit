@@ -152,7 +152,14 @@ function drawBody(body, rocket) {
       screenY,
       Math.max(atmoRadius, 1),
     );
-    const surfaceSky = bodyColor(body, "skyColor", skySurface);
+    let surfaceSky = bodyColor(body, "skyColor", skySurface);
+    let dusk = 0;
+    if (body.id === "Earth") {
+      const sun = Math.cos((TWO_PI * t) / 86400);
+      const day = constrain(0.5 + sun, 0, 1);
+      dusk = constrain(1 - Math.abs(sun) * 2, 0, 1);
+      surfaceSky = lerpColor(skyTip, surfaceSky, 0.08 + 0.92 * day);
+    }
     for (let i = 0; i <= c.skySteps; i++) {
       const p = i / c.skySteps;
       sky.addColorStop(p, cssColor(lerpColor(surfaceSky, skyTip, p)));
@@ -162,6 +169,28 @@ function drawBody(body, rocket) {
     drawingContext.beginPath();
     drawingContext.arc(screenX, screenY, Math.max(atmoRadius, 1), 0, TWO_PI);
     drawingContext.fill();
+
+    // When you're zoomed in we create a local gradiant going darker 50% at the top for the sky effect
+    const zoomedIn = constrain((atmoRadius - surfaceRadius) / height - 1, 0, 1);
+    if (zoomedIn > 0) {
+      const dist = Math.hypot(width / 2 - screenX, height / 2 - screenY) || 1;
+      const upX = (width / 2 - screenX) / dist;
+      const upY = (height / 2 - screenY) / dist;
+      const shade = drawingContext.createLinearGradient(
+        width / 2,
+        height / 2,
+        width / 2 + (upX * height) / 2,
+        height / 2 + (upY * height) / 2,
+      );
+      // Create an orange glow during sunrise/sunset
+      shade.addColorStop(
+        0,
+        `rgba(${232 * dusk}, ${121 * dusk}, ${74 * dusk}, ${0.8 * dusk * zoomedIn})`,
+      );
+      shade.addColorStop(1, `rgba(0, 0, 0, ${0.5 * zoomedIn})`);
+      drawingContext.fillStyle = shade;
+      drawingContext.fill();
+    }
     drawingContext.restore();
   }
 

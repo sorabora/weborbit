@@ -106,11 +106,11 @@ const creditSections = [
       "Planet textures are modified versions of graphics by",
       "Solar System Scope (solarsystemscope.com), CC BY 4.0",
       "VAB, launchtower and launchpad textures by @crowm on SFS forums",
-      "Decoupler texture by @ilikespace on SFS forums",
+      "Decoupler and capsule texture by @ilikespace on SFS forums",
     ],
   ],
   [
-    "Moon and dwarf planet images", // dwarf planet because pluto's bitchass isn't a planet
+    "Moon and dwarf planet images", // dwarf planet because pluto isn't a planet
     [
       "Via Wikimedia Commons; cropped, resized and converted to AVIF",
       "Europa, Ganymede: NASA/JPL-Caltech/SwRI/MSSS/Kevin M. Gill (CC BY 2.0)",

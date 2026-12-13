@@ -192,19 +192,20 @@ function draw() {
     const close = rel && rel.distance <= 20000;
 
     text(`Reference: ${curRocket.parentBody}`, 25, 50);
-    text(
-      close
-        ? `Rel. Velocity: ${format("speed", rel.matchDv)}`
-        : `Velocity: ${calculateVelocity()}`,
-      25,
-      50 + lineHeight,
-    );
 
     textAlign(CENTER, CENTER);
     text(
       close
         ? `Rel. Distance: ${format("distance", rel.distance)}`
         : `Altitude: ${calculateAltitude()}`,
+      width / 2,
+      height - 80,
+    );
+
+    text(
+      close
+        ? `Rel. Velocity: ${format("speed", rel.matchDv)}`
+        : `Velocity: ${calculateVelocity()}`,
       width / 2,
       height - 50,
     );
